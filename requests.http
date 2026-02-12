@@ -1,0 +1,29 @@
+### 1. Obtain Token (Login)
+POST http://localhost:8000/api/token/
+Content-Type: application/json
+
+{
+  "username": "admin@newtenant.com",
+  "password": "securepassword123"
+}
+
+> {%
+    client.global.set("access_token", response.body.access);
+    client.global.set("refresh_token", response.body.refresh);
+%}
+
+### 2. Access Protected Endpoint (List Entity Types)
+GET http://localhost:8000/entities/entity-types/
+Authorization: Bearer {{access_token}}
+
+### 3. Refresh Token
+POST http://localhost:8000/api/token/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "{{refresh_token}}"
+}
+
+> {%
+    client.global.set("access_token", response.body.access);
+%}
